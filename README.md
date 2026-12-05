@@ -14,7 +14,7 @@ A gradient-boosting classifier (30 trees, max 7 leaves, learning rate 0.1) train
 ## Results (dev)
 
 - **grade-local: 13/13, 100/100 points** — example 4/4; all 12 practice snapshots at 8/8 (in-sample: the model was trained on these same snapshots).
-- Leave-one-snapshot-out out-of-sample (honest estimate): **11/12, mean DCG 0.750** (v5 logistic regression: 11/12, 0.703).
+- Leave-one-snapshot-out out-of-sample (honest estimate): **11/12, mean DCG 0.750** (logistic-regression baseline: 11/12, 0.703).
 - No-breakout weeks (p10–p12) return an empty list.
 - Runtime ~0.2 s per case (cap 2 s), deterministic (two runs byte-identical), 4,120 bytes compressed.
 

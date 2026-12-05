@@ -1,20 +1,20 @@
-// Undervisited Radar v6 — prediksi breakout game Roblox.
+// Undervisited Radar — prediksi breakout game Roblox.
 // Model: Gradient Boosting classifier (30 tree, maks 7 daun, lr 0.1),
 // dilatih pada 12 snapshot latihan (sklearn HistGradientBoosting).
-// Menggantikan regresi logistik v5: GBM menangkap interaksi non-linear
-// antar fitur (mis. pertumbuhan TINGGI + engagement TINGGI = breakout,
-// sementara level tinggi tapi datar = bukan) yang logreg linear lewatkan.
-// Fitur sama dengan v5 (20 fitur): 15 fitur v3 + 2 persentil best-engagement
-// + 3 fitur "slope". Aturan pick & detektor minggu tanpa breakout sama.
-// Skor mentah = BASE + jumlah nilai daun; ranking memakai skor mentah
-// (monoton terhadap probabilitas breakout).
+// GBM menangkap interaksi non-linear antar fitur (mis. pertumbuhan TINGGI
+// + engagement TINGGI = breakout, sementara level tinggi tapi datar =
+// bukan) yang model linear lewatkan.
+// Fitur (20 fitur): 15 fitur trajektori/engagement + 2 persentil
+// best-engagement + 3 fitur "slope". Aturan pick & detektor minggu tanpa
+// breakout sama. Skor mentah = BASE + jumlah nilai daun; ranking memakai
+// skor mentah (monoton terhadap probabilitas breakout).
 // Ditulis oleh builder Muse (subagent) di sesi ini, 2026-12-05.
-// Dev (in-sample, latih di 12 snapshot): grade-local 12/13 -> 13/13.
-// LOSO (out-of-sample, jujur): 11/12, mean DCG 0,750 (v5: 11/12, 0,703).
+// Dev (in-sample, latih di 12 snapshot): grade-local 13/13.
+// LOSO (out-of-sample, jujur): 11/12, mean DCG 0,750.
 import * as fs from "node:fs";
 import * as path from "node:path";
 
-// --- model GBM v6 (latih di 12 snapshot latihan) ---
+// --- model GBM (latih di 12 snapshot latihan) ---
 // Per tree (preorder flat): node internal [fitur, ambang, skip],
 // daun [-1, nilai]. skip = jumlah token subtree kiri.
 const BASE = -3.502;
